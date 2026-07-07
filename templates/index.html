@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDF para Markdown</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Conversor local</p>
+          <h1>PDF para Markdown</h1>
+        </div>
+        <span class="limit">ate {{ max_upload_mb }} MB</span>
+      </header>
+
+      <form id="convert-form" class="tool-panel" enctype="multipart/form-data">
+        <label id="dropzone" class="dropzone" for="pdfs">
+          <input id="pdfs" name="pdfs" type="file" accept="application/pdf,.pdf" multiple required>
+          <span class="drop-title">Selecionar PDFs</span>
+          <span class="drop-subtitle">ou arrastar arquivos aqui</span>
+        </label>
+
+        <div id="file-list" class="file-list" aria-live="polite"></div>
+
+        <section class="settings" aria-label="Opcoes">
+          <div class="setting">
+            <label class="setting-label" for="ocr-mode">OCR</label>
+            <select id="ocr-mode" name="ocr_mode">
+              <option value="auto" selected>Automatico</option>
+              <option value="force">Forcar OCR</option>
+              <option value="off">Desligado</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <label class="setting-label" for="ocr-language">Idioma</label>
+            <input id="ocr-language" name="ocr_language" type="text" value="por+eng" spellcheck="false">
+          </div>
+
+          <div class="setting">
+            <label class="setting-label" for="table-strategy">Tabelas</label>
+            <select id="table-strategy" name="table_strategy">
+              <option value="lines_strict" selected>Preciso</option>
+              <option value="lines">Flexivel</option>
+              <option value="text">Texto</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <label class="setting-label" for="dpi">DPI</label>
+            <input id="dpi" name="dpi" type="number" min="72" max="400" step="10" value="200">
+          </div>
+        </section>
+
+        <fieldset class="segmented">
+          <legend>Imagens</legend>
+          <label>
+            <input type="radio" name="image_mode" value="none" checked>
+            <span>Ignorar</span>
+          </label>
+          <label>
+            <input type="radio" name="image_mode" value="files">
+            <span>Anexos</span>
+          </label>
+          <label>
+            <input type="radio" name="image_mode" value="embed">
+            <span>Embutir</span>
+          </label>
+        </fieldset>
+
+        <label class="check-row">
+          <input type="checkbox" name="page_separators">
+          <span>Separar paginas</span>
+        </label>
+
+        <div class="actions">
+          <button id="convert-button" type="submit">Converter e baixar</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

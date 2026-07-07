@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: pdf-to-md
+    runtime: docker
+    plan: starter        # 512 MB de RAM. Suba para 'standard' se converter PDFs grandes/OCR pesado.
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
